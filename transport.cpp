@@ -1532,7 +1532,9 @@ void register_usb_transport(std::shared_ptr<Connection> connection, const char* 
 
     register_transport(t);
 }
+#endif
 
+#if ADB_HOST || LEGACY_FFS
 void register_usb_transport(usb_handle* usb, const char* serial, const char* devpath,
                             unsigned writeable) {
     atransport* t = new atransport(writeable ? kCsOffline : kCsNoPerm);
